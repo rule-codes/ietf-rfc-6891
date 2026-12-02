@@ -35,7 +35,7 @@ public import IETF_RFC
 ///
 /// ```swift
 /// // Create an OPT record advertising 4096-byte UDP support
-/// let opt = try RFC_6891.OPT(
+/// let opt = try IETF_RFC_6891.OPT(
 ///     udpPayloadSize: 4096,
 ///     extendedRcode: 0,
 ///     version: .zero,
