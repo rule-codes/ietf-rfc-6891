@@ -81,14 +81,11 @@ extension IETF.RFC.`6891`.OPT {
         guard length <= Self.maximumOptionsLength else {
             throw .optionsTooLong(length)
         }
-        self.init(
-            __unchecked: (),
-            udpPayloadSize: udpPayloadSize,
-            extendedRcode: extendedRcode,
-            version: version,
-            dnssecOK: dnssecOK,
-            options: options
-        )
+        self.udpPayloadSize = udpPayloadSize
+        self.extendedRcode = extendedRcode
+        self.version = version
+        self.dnssecOK = dnssecOK
+        self.options = options
     }
 }
 
@@ -126,8 +123,8 @@ extension IETF.RFC.`6891`.OPT: Binary.Serializable {
 
         buffer.append(contentsOf: opt.udpPayloadSize.bytes(endianness: .big))
 
-        buffer.append(Byte(opt.extendedRcode.rawValue))
-        buffer.append(Byte(opt.version.rawValue))
+        buffer.append(opt.extendedRcode.byte)
+        buffer.append(opt.version.byte)
 
         var flags: UInt16 = 0
         if opt.dnssecOK {

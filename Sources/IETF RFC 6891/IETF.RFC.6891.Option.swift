@@ -67,7 +67,7 @@ extension IETF.RFC.`6891`.Option: Binary.Serializable {
         _ option: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: option.code.rawValue.bytes(endianness: .big))
+        buffer.append(contentsOf: option.code.bytes)
 
         buffer.append(contentsOf: UInt16(option.data.count).bytes(endianness: .big))
 

@@ -17,3 +17,8 @@ extension IETF.RFC.`6891`.Option {
         }
     }
 }
+
+extension IETF.RFC.`6891`.Option.Code {
+    /// The option code as its two bytes in network order
+    var bytes: [Byte] { rawValue.bytes(endianness: .big) }
+}

@@ -43,3 +43,8 @@ extension IETF.RFC.`6891`.ExtendedRcode {
 
 extension IETF.RFC.`6891` {
 }
+
+extension IETF.RFC.`6891`.ExtendedRcode {
+    /// The extended RCODE as its byte in the OPT record's TTL field
+    var byte: Byte { Byte(rawValue) }
+}

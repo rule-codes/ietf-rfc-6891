@@ -32,3 +32,8 @@ extension IETF.RFC.`6891`.Version {
         lhs.rawValue < rhs.rawValue
     }
 }
+
+extension IETF.RFC.`6891`.Version {
+    /// The version as its byte in the OPT record's TTL field
+    var byte: Byte { Byte(rawValue) }
+}
