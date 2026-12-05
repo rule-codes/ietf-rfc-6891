@@ -26,7 +26,7 @@ let package = Package(
             name: "IETF RFC 6891",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RFC 1035", package: "ietf-rfc-1035"),
+                .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Binary", package: "binary"),
