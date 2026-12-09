@@ -1,6 +1,6 @@
 # ietf-rfc-6891
 
-Use this package when you build DNS messages yourself and need to add the EDNS(0) OPT record, to advertise a larger UDP payload size, set the DNSSEC OK bit or send EDNS options. Start from `IETF.RFC.`6891`.OPT`. The package only writes OPT records. It does not read them back from a response. If you want to resolve names rather than build messages, use swift-domain-name-system.
+Use this package when you build DNS messages yourself and need to add the EDNS(0) OPT record, to advertise a larger UDP payload size, set the DNSSEC OK bit or send EDNS options. Start from `IETF.RFC.`6891`.OPT`. The package only writes OPT records. It does not read them back from a response. If you want to resolve names rather than build messages, use domain-name-system.
 
 ## Laws
 
