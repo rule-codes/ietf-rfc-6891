@@ -44,7 +44,7 @@ extension `IETF.RFC.6891 Tests`.`RFC 6891 EDNS Tests` {
         func `Full RCODE calculation`() {
             let extended = IETF.RFC.`6891`.ExtendedRcode(rawValue: 1)
             let full = extended.fullRcode(headerRcode: 0)
-            #expect(full == 16)  // BADVERS
+            #expect(full == 16)
         }
 
         @Test
@@ -75,12 +75,9 @@ extension `IETF.RFC.6891 Tests`.`RFC 6891 EDNS Tests` {
             var buffer: [Byte] = []
             IETF.RFC.`6891`.Option.serialize(option, into: &buffer)
 
-            // 2 bytes code + 2 bytes length + 4 bytes data
             #expect(buffer.count == 8)
-            // Code = 3 (NSID)
             #expect(buffer[0] == Byte(0))
             #expect(buffer[1] == Byte(3))
-            // Length = 4
             #expect(buffer[2] == Byte(0))
             #expect(buffer[3] == Byte(4))
         }
@@ -154,21 +151,16 @@ extension `IETF.RFC.6891 Tests`.`RFC 6891 EDNS Tests` {
             var buffer: [Byte] = []
             IETF.RFC.`6891`.OPT.serialize(opt, into: &buffer)
 
-            // NAME (1) + TYPE (2) + CLASS (2) + TTL (4) + RDLENGTH (2) = 11 bytes minimum
             #expect(buffer.count == 11)
 
-            // NAME = 0 (root)
             #expect(buffer[0] == Byte(0))
 
-            // TYPE = 41
             #expect(buffer[1] == Byte(0))
             #expect(buffer[2] == Byte(41))
 
-            // CLASS = 4096 = 0x1000
             #expect(buffer[3] == Byte(0x10))
             #expect(buffer[4] == Byte(0x00))
 
-            // RDLENGTH = 0 (no options)
             #expect(buffer[9] == Byte(0))
             #expect(buffer[10] == Byte(0))
         }
@@ -180,7 +172,6 @@ extension `IETF.RFC.6891 Tests`.`RFC 6891 EDNS Tests` {
             var buffer: [Byte] = []
             IETF.RFC.`6891`.OPT.serialize(opt, into: &buffer)
 
-            // TTL byte 2 should have DO bit set (0x80)
             #expect(buffer[7] == Byte(0x80))
         }
 
@@ -195,11 +186,9 @@ extension `IETF.RFC.6891 Tests`.`RFC 6891 EDNS Tests` {
             var buffer: [Byte] = []
             IETF.RFC.`6891`.OPT.serialize(opt, into: &buffer)
 
-            // RDLENGTH should be 7 (2 code + 2 length + 3 data)
             #expect(buffer[9] == Byte(0))
             #expect(buffer[10] == Byte(7))
 
-            // Total = 11 + 7 = 18 bytes
             #expect(buffer.count == 18)
         }
 

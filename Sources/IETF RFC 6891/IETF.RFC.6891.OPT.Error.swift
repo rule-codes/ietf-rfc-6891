@@ -1,6 +1,6 @@
 extension IETF.RFC.`6891`.OPT {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case optionsTooLong(_ length: Int)
     }
