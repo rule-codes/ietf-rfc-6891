@@ -64,30 +64,18 @@ extension IETF.RFC.`6891`.OPT: Binary.Serializable {
         _ opt: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
+        let optionsLength = opt.options.reduce(0) { $0 + 4 + $1.data.count }
+        buffer.reserveCapacity(buffer.count + 11 + optionsLength)
         buffer.append(Byte(0))
-
-        buffer.append(Byte(0))
-        buffer.append(Byte(41))
-
-        buffer.append(contentsOf: opt.udpPayloadSize.bytes(endianness: .big))
-
+        buffer.append(UInt16(41), endianness: .big)
+        buffer.append(opt.udpPayloadSize, endianness: .big)
         buffer.append(opt.extendedRcode.byte)
         buffer.append(opt.version.byte)
-
-        var flags: UInt16 = 0
-        if opt.dnssecOK {
-            flags |= 0x8000
-        }
-        buffer.append(contentsOf: flags.bytes(endianness: .big))
-
-        var optionData: [Byte] = []
+        buffer.append(UInt16(opt.dnssecOK ? 0x8000 : 0), endianness: .big)
+        buffer.append(UInt16(optionsLength), endianness: .big)
         for option in opt.options {
-            IETF.RFC.`6891`.Option.serialize(option, into: &optionData)
+            IETF.RFC.`6891`.Option.serialize(option, into: &buffer)
         }
-
-        buffer.append(contentsOf: UInt16(optionData.count).bytes(endianness: .big))
-
-        buffer.append(contentsOf: optionData)
     }
 }
 

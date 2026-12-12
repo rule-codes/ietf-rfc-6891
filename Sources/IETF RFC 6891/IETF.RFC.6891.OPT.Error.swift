@@ -10,7 +10,12 @@ extension IETF.RFC.`6891`.OPT.Error: CustomStringConvertible {
     public var description: String {
         switch self {
         case .optionsTooLong(let length):
-            return "OPT RDATA is too long (\(length) bytes, maximum 65535)"
+            var text = ""
+            text.reserveCapacity(64)
+            text.append("OPT RDATA is too long (")
+            text.append(String(length))
+            text.append(" bytes, maximum 65535)")
+            return text
         }
     }
 }

@@ -15,5 +15,10 @@ extension IETF.RFC.`6891`.Option {
 }
 
 extension IETF.RFC.`6891`.Option.Code {
-    var bytes: [Byte] { rawValue.bytes(endianness: .big) }
+    static func serialize<Buffer: RangeReplaceableCollection>(
+        _ code: Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        buffer.append(code.rawValue, endianness: .big)
+    }
 }
