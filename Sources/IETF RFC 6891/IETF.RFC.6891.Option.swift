@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`6891` {
-    @frozen public struct Option: Sendable, Hashable {
+    @frozen public struct Option: Hashable {
         public let code: Code
 
         public let data: [Byte]
@@ -47,31 +47,31 @@ extension IETF.RFC.`6891`.Option: Binary.Serializable {
 
 extension IETF.RFC.`6891`.Option.Code {
 
-    public static let llq = Self(__unchecked: (), rawValue: 1)
+    public static let llq = Self(rawValue: 1)
 
-    public static let updateLease = Self(__unchecked: (), rawValue: 2)
+    public static let updateLease = Self(rawValue: 2)
 
-    public static let nsid = Self(__unchecked: (), rawValue: 3)
+    public static let nsid = Self(rawValue: 3)
 
-    public static let dau = Self(__unchecked: (), rawValue: 5)
+    public static let dau = Self(rawValue: 5)
 
-    public static let dhu = Self(__unchecked: (), rawValue: 6)
+    public static let dhu = Self(rawValue: 6)
 
-    public static let n3u = Self(__unchecked: (), rawValue: 7)
+    public static let n3u = Self(rawValue: 7)
 
-    public static let clientSubnet = Self(__unchecked: (), rawValue: 8)
+    public static let clientSubnet = Self(rawValue: 8)
 
-    public static let expire = Self(__unchecked: (), rawValue: 9)
+    public static let expire = Self(rawValue: 9)
 
-    public static let cookie = Self(__unchecked: (), rawValue: 10)
+    public static let cookie = Self(rawValue: 10)
 
-    public static let tcpKeepalive = Self(__unchecked: (), rawValue: 11)
+    public static let tcpKeepalive = Self(rawValue: 11)
 
-    public static let padding = Self(__unchecked: (), rawValue: 12)
+    public static let padding = Self(rawValue: 12)
 
-    public static let chain = Self(__unchecked: (), rawValue: 13)
+    public static let chain = Self(rawValue: 13)
 
-    public static let keyTag = Self(__unchecked: (), rawValue: 14)
+    public static let keyTag = Self(rawValue: 14)
 
-    public static let extendedError = Self(__unchecked: (), rawValue: 15)
+    public static let extendedError = Self(rawValue: 15)
 }

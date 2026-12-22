@@ -1,6 +1,6 @@
 extension IETF.RFC.`6891`.Option {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case dataTooLong(_ length: Int)
     }
@@ -14,3 +14,5 @@ extension IETF.RFC.`6891`.Option.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6891`.Option.Error: Swift.Hashable {}

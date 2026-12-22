@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`6891` {
-    @frozen public struct OPT: Sendable, Hashable {
+    @frozen public struct OPT: Hashable {
         public let udpPayloadSize: UInt16
 
         public let extendedRcode: ExtendedRcode
