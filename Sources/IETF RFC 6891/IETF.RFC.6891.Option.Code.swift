@@ -1,7 +1,7 @@
 import Binary
 
 extension IETF.RFC.`6891`.Option {
-    @frozen public struct Code: RawRepresentable, Hashable, Codable {
+    @frozen public struct Code: RawRepresentable, Hashable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) {

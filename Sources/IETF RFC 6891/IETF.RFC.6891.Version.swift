@@ -1,5 +1,5 @@
 extension IETF.RFC.`6891` {
-    @frozen public struct Version: RawRepresentable, Hashable, Codable, Comparable {
+    @frozen public struct Version: RawRepresentable, Hashable, Comparable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {
