@@ -39,6 +39,7 @@ extension IETF.RFC.`6891`.Option: Binary.Serializable {
         _ option: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
+        if buffer.isEmpty { buffer.reserveCapacity(4 + option.data.count) }
         IETF.RFC.`6891`.Option.Code.serialize(option.code, into: &buffer)
         buffer.append(UInt16(option.data.count), endianness: .big)
         buffer.append(contentsOf: option.data)
