@@ -1,5 +1,5 @@
 extension IETF.RFC.`6891` {
-    @frozen public enum Rcode {
+    public enum Rcode {
     }
 }
 
